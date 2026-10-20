@@ -4,7 +4,6 @@ description = "APRSD plugin that looks for digipi in comment field for packets"
 requires-python = ">=3.7"
 dynamic = ["version"]
 dependencies = [
-    "aprsd>=3.0.0",
     "oslo_config",
 ]
 
