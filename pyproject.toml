@@ -1,0 +1,47 @@
+[project]
+name = "aprsd-digipi-plugin"
+description = "APRSD plugin that looks for digipi in comment field for packets"
+requires-python = ">=3.7"
+dynamic = ["version"]
+dependencies = [
+    "aprsd>=3.0.0",
+    "oslo_config",
+]
+
+readme = {file = "README.rst", content-type = "text/x-rst"}
+license = {file = "LICENSE"}
+authors = [
+    {name = "Walter A. Boring IV", email = "waboring@hemna.com"},
+]
+maintainers = [
+    {name = "Walter A. Boring IV", email = "waboring@hemna.com"},
+]
+classifiers = [
+    "Topic :: Communications :: Ham Radio",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+]
+
+[project.entry-points."oslo.config.opts"]
+    "aprsd_digipi_plugin.conf" = "aprsd_digipi_plugin.conf.opts:list_opts"
+
+[tool.setuptools]
+packages = ["aprsd_digipi_plugin", "aprsd_digipi_plugin.conf"]
+
+[build-system]
+requires = [
+    "setuptools>=69.5.0",
+    "setuptools_scm>=0",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+fallback_version = "0.1.0"
+
+[tool.mypy]
+ignore_missing_imports = true
+strict = true
