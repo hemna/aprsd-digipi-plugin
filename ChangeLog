@@ -1,0 +1,10 @@
+CHANGES
+=======
+
+* Add is_enabled() and honor the enabled option (aprsd 5.1.0)
+* Got the plugin working
+
+v0.1.0
+------
+
+* Initial commit
