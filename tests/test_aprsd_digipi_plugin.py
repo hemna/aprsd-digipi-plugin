@@ -1,24 +1,22 @@
 #!/usr/bin/env python
 
-"""Tests for `aprsd_digipi_plugin` package."""
+"""Tests for the `aprsd_digipi_plugin` package."""
 
-import pytest
-
-
-@pytest.fixture
-def response():
-    """Sample pytest fixture.
-
-    See more at: http://doc.pytest.org/en/latest/fixture.html
-    """
-    # import requests
-    # return requests.get('https://github.com/audreyr/cookiecutter-pypackage')
+import aprsd_digipi_plugin
+from aprsd_digipi_plugin.conf import main
 
 
-def test_content(response):
-    """Sample pytest test function with the pytest fixture as an argument."""
-    # from bs4 import BeautifulSoup
-    # assert 'GitHub' in BeautifulSoup(response.content).title.string
+def test_list_opts_exposes_plugin_group():
+    """The plugin conf registers the aprsd_digipi_plugin option group."""
+    opts = dict(main.list_opts())
+    assert "aprsd_digipi_plugin" in opts
+    names = [o.name for o in opts["aprsd_digipi_plugin"]]
+    assert "enabled" in names
+
+
+def test_package_version_available():
+    """The distribution is installed and reports a version."""
+    assert aprsd_digipi_plugin.__version__
 
 
 def test_digipi_stats_is_enabled_follows_config():
