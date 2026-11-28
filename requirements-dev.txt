@@ -7,6 +7,7 @@ flake8
 tox
 coverage
 Sphinx
+myst-parser
 twine
 pytest==6.2.5
 gray
