@@ -9,8 +9,9 @@ plugin_group = cfg.OptGroup(
 plugin_opts = [
     cfg.BoolOpt(
         "enabled",
-        default=False,
-        help="Enable the plugin?",
+        default=True,
+        help="Enable the plugin? When false the plugin does not monitor "
+        "packets or report stats.",
     ),
 ]
 
