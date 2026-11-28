@@ -1,5 +1,5 @@
-Welcome to APRSD Nearest station plugin's documentation!
-========================================================
+Welcome to the APRSD Digipi plugin documentation!
+=================================================
 
 .. toctree::
    :maxdepth: 2
@@ -7,9 +7,6 @@ Welcome to APRSD Nearest station plugin's documentation!
 
    readme
    installation
-   contributing
-   authors
-   history
 
 Indices and tables
 ==================
