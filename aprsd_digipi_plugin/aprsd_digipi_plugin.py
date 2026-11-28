@@ -27,6 +27,10 @@ class DigipiStats(objectstore.ObjectStoreMixin):
         'rx': 0,
         'packets': [],
     }
+
+    def is_enabled(self):
+        return CONF.aprsd_digipi_plugin.enabled
+
     def rx(self, packet):
         if isinstance(packet, packets.GPSPacket):
             comment = packet.comment
@@ -61,19 +65,20 @@ class DigiPiStatsThread(APRSDThread):
     def loop(self):
         if self.loop_count % 10 == 0:
             # log the stats every 10 seconds
-            stats_json = collector.Collector().collect()
-            stats = stats_json["DigipiStats"]
-            total_rx = stats["rx"]
-            rx_delta = total_rx - self._last_total_rx
-            rate = rx_delta / 10
+            # The producer is absent while the plugin is disabled.
+            stats = collector.Collector().collect().get("DigipiStats")
+            if stats:
+                total_rx = stats["rx"]
+                rx_delta = total_rx - self._last_total_rx
+                rate = rx_delta / 10
 
-            # Log summary stats
-            LOGU.opt(colors=True).info(
-                f"<green>RX Rate: {rate} pps</green>  "
-                f"<yellow>Total RX: {total_rx}</yellow> "
-                f"<red>RX Last 10 secs: {rx_delta}</red>",
-            )
-            self._last_total_rx = total_rx
+                # Log summary stats
+                LOGU.opt(colors=True).info(
+                    f"<green>RX Rate: {rate} pps</green>  "
+                    f"<yellow>Total RX: {total_rx}</yellow> "
+                    f"<red>RX Last 10 secs: {rx_delta}</red>",
+                )
+                self._last_total_rx = total_rx
 
         time.sleep(1)
         return True
@@ -88,6 +93,10 @@ class DigipiFilterPlugin(plugin.APRSDPluginBase):
         will prevent the plugin from being called when packets are
         received."""
         # Do some checks here?
+        if not CONF.aprsd_digipi_plugin.enabled:
+            LOG.info("DigiPi plugin is disabled in the config file.")
+            self.enabled = False
+            return
         self.enabled = True
         LOG.info(f"{self.__class__.__name__}: {self}")
         collector.Collector().register_producer(DigipiStats)
